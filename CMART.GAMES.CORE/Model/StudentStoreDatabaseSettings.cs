@@ -1,4 +1,4 @@
-﻿namespace CMART.GAMES.API.Models
+﻿namespace CMART.GAMES.CORE
 {
     public class StudentStoreDatabaseSettings :IStudentStoreDatabaseSettings
     {

@@ -6,4 +6,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\CMART.GAMES.CORE\CMART.GAMES.CORE.csproj" />
+    <ProjectReference Include="..\CMART.GAMES.SERVICE\CMART.GAMES.SERVICE.csproj" />
+    <ProjectReference Include="..\WebApplication1\CMART.GAMES.API.csproj" />
+  </ItemGroup>
+
 </Project>

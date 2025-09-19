@@ -1,6 +1,6 @@
 ﻿using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
-namespace CMART.GAMES.API.Models
+namespace CMART.GAMES.CORE
 {
     [BsonIgnoreExtraElements]
     public class Student

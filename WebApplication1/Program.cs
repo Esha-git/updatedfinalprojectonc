@@ -1,5 +1,6 @@
-using CMART.GAMES.API.Models;
-using CMART.GAMES.API.Services;
+using CMART.GAMES.CORE;
+using CMART.GAMES.SERVICE;
+using CMART.GAMES.SERVICE.CMART.GAMES.API.Services;
 using MongoDB.Driver;
 
 var builder = WebApplication.CreateBuilder(args);

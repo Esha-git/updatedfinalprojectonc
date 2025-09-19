@@ -1,5 +1,5 @@
-﻿using CMART.GAMES.API.Models;
-using CMART.GAMES.API.Services;
+﻿using CMART.GAMES.CORE;       
+using CMART.GAMES.SERVICE;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
