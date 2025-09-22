@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\CMART.GAMES.CORE\CMART.GAMES.CORE.csproj" />
     <ProjectReference Include="..\CMART.GAMES.SERVICE\CMART.GAMES.SERVICE.csproj" />
   </ItemGroup>
 

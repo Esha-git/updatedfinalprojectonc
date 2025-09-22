@@ -9,6 +9,7 @@
 	<ItemGroup>
 		<!-- Reference to CORE so SERVICE can use Student, IStudentStoreDatabaseSettings, etc. -->
 		<ProjectReference Include="..\CMART.GAMES.CORE\CMART.GAMES.CORE.csproj" />
+		<ProjectReference Include="..\CMART.GAMES.INFRASTRUCTURE\CMART.GAMES.INFRASTRUCTURE.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

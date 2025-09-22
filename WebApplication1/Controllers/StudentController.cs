@@ -56,6 +56,7 @@ namespace CMART.GAMES.API.Controllers
             }
             studentservice.Update(id, student);
             return NoContent();
+
         }
 
         // DELETE api/<StudentController>/5
