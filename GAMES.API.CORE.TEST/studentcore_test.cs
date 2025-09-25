@@ -43,5 +43,39 @@ namespace GAMES.API.CORE.TEST
             Assert.Equal(2, student.Courses.Length);
             Assert.Contains("English", student.Courses);
         }
+        [Fact]
+        public void Student_Name_CanBeUpdated()
+        {
+            var student = new Student { Name = "Alice" };
+            student.Name = "Bob";
+
+            Assert.Equal("Bob", student.Name);
+        }
+
+        [Fact]
+        public void Student_Courses_ContainsExpectedSubjects()
+        {
+            var courses = new[] { "Math", "History", "Biology" };
+            var student = new Student { Courses = courses };
+
+            Assert.Equal(3, student.Courses.Length);
+            Assert.Contains("History", student.Courses);
+            Assert.DoesNotContain("Physics", student.Courses);
+        }
+
+        [Fact]
+        public void Student_Courses_CanBeCleared()
+        {
+            var student = new Student { Courses = new[] { "Math", "Science" } };
+            student.Courses = Array.Empty<string>();
+
+            Assert.Empty(student.Courses);
+        }
+
+
+
+
+
+
     }
 }

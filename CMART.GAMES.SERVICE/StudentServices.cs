@@ -17,7 +17,7 @@ namespace CMART.GAMES.SERVICE
 
         public List<Student> Get() => _repo.Get();
 
-        public Student Get(string id) => _repo.Get(id);
+        public Student? Get(string id) => _repo.Get(id);
 
         public void Remove(string id) => _repo.Remove(id);
 

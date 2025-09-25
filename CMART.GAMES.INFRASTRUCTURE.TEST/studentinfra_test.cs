@@ -54,31 +54,31 @@ namespace CMART.GAMES.INFRASTRUCTURE.TEST
         {
             // Arrange
             var students = new List<Student>
-            {
-                new Student { Id = "1" },
-                new Student { Id = "2" }
-            };
+    {
+        new Student { Id = "1" },
+        new Student { Id = "2" }
+    };
 
-            var mockCollection = new Mock<IMongoCollection<Student>>();
             var mockCursor = new Mock<IAsyncCursor<Student>>();
-            var mockDatabase = new Mock<IMongoDatabase>();
-            var mockClient = new Mock<IMongoClient>();
-
-            // Simulate cursor returning one batch with two students
             mockCursor.SetupSequence(c => c.MoveNext(It.IsAny<CancellationToken>()))
                       .Returns(true)
                       .Returns(false);
             mockCursor.SetupGet(c => c.Current).Returns(students);
 
-            mockCollection
-                .Setup(c => c.FindSync(It.IsAny<FilterDefinition<Student>>(), null, default))
+            var mockCollection = new Mock<IMongoCollection<Student>>();
+            mockCollection.Setup(c => c.FindSync(
+                It.IsAny<FilterDefinition<Student>>(),
+                It.IsAny<FindOptions<Student, Student>>(),
+                It.IsAny<CancellationToken>()))
                 .Returns(mockCursor.Object);
-            mockDatabase
-                .Setup(db => db.GetCollection<Student>("students", null))
-                .Returns(mockCollection.Object);
-            mockClient
-                .Setup(c => c.GetDatabase("test", null))
-                .Returns(mockDatabase.Object);
+
+            var mockDatabase = new Mock<IMongoDatabase>();
+            mockDatabase.Setup(db => db.GetCollection<Student>("students", null))
+                        .Returns(mockCollection.Object);
+
+            var mockClient = new Mock<IMongoClient>();
+            mockClient.Setup(c => c.GetDatabase("test", null))
+                      .Returns(mockDatabase.Object);
 
             var settings = new DummySettings();
             var repo = new StudentRepo(settings, mockClient.Object);
@@ -91,6 +91,8 @@ namespace CMART.GAMES.INFRASTRUCTURE.TEST
             Assert.Contains(result, s => s.Id == "1");
             Assert.Contains(result, s => s.Id == "2");
         }
+
+
 
         // Minimal settings object for the repo (implements required setters)
         private class DummySettings : IStudentStoreDatabaseSettings
